@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  mlflow-server:
+    image: python:3.11-slim
+    ports:
+      - "5001:5000"
+    volumes:
+      - ./mlflow_data:/app/mlflow_data
+    working_dir: /app
+    # We install mlflow on the fly and boot the tracking server
+    command: >
+      bash -c "pip install mlflow && 
+      mlflow server 
+      --host 0.0.0.0 
+      --backend-store-uri sqlite:///mlflow_data/mlflow.db 
+      --default-artifact-root ./mlflow_data/artifacts"
