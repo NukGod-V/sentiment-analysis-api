@@ -1,0 +1,9 @@
+mlflow==2.13.0
+scikit-learn==1.4.2
+pandas==2.2.2
+datasets==2.18.0
+pyarrow<16
+huggingface_hub<0.23.0
+fastapi
+uvicorn
+pydantic
